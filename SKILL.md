@@ -106,9 +106,9 @@ A. 🗂️ 产品功能介绍型
 生成提示词时，按以下结构组合：
 
 ```
-[风格描述], poster design, title: "[主标题]", [副标题描述（如有）], 
+[风格描述], poster design, title: "[主标题]", subtitle: "[副标题]"（无则省略）, 
 key points: [要点1], [要点2]..., 
-[品牌/产品名称描述（如有）],
+brand: [品牌名称]（无则省略）,
 [场景对应的尺寸参数], high quality, print-ready
 ```
 
@@ -116,6 +116,7 @@ key points: [要点1], [要点2]...,
 ```
 clean infographic poster, step-by-step process layout, two-column design, 
 numbered steps with colored highlights, title: "WorkBuddy + Excel 从一堆乱表到能交的报告", 
+subtitle: "同一份表，四步走完，中间一列数字都不用你自己搬",
 key points: 把表先扔进去, 脏活让它先过一遍, 数字先算清再看图, 最后攒成能交的东西,
 brand: WorkBuddy, vertical format 3:4 ratio 720x960px, high quality, print-ready
 ```
