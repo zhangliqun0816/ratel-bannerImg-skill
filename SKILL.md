@@ -103,22 +103,28 @@ A. 🗂️ 产品功能介绍型
 
 ## 提示词生成规则
 
-生成提示词时，按以下结构组合：
+生成提示词时，按以下结构组合，各层次之间用 `|` 分隔：
 
 ```
-[风格描述], poster design, title: "[主标题]", subtitle: "[副标题]"（无则省略）, 
-key points: [要点1], [要点2]..., 
-brand: [品牌名称]（无则省略）,
-[场景对应的尺寸参数], high quality, print-ready
+layout: [整体布局描述（双栏/单栏/流程图等）], [配色描述], [视觉层级描述] |
+style: [风格描述] |
+content: title: "[主标题]", subtitle: "[副标题]"（无则省略）, key points: [要点1], [要点2]..., brand: [品牌名称]（无则省略） |
+specs: [尺寸比例], [分辨率], high quality, print-ready
 ```
 
 示例（产品功能介绍型 + 小红书场景）：
 ```
-clean infographic poster, step-by-step process layout, two-column design, 
-numbered steps with colored highlights, title: "WorkBuddy + Excel 从一堆乱表到能交的报告", 
-subtitle: "同一份表，四步走完，中间一列数字都不用你自己搬",
-key points: 把表先扔进去, 脏活让它先过一遍, 数字先算清再看图, 最后攒成能交的东西,
-brand: WorkBuddy, vertical format 3:4 ratio 720x960px, high quality, print-ready
+layout: two-column design with text on left and data/screenshots on right, numbered steps with colored block highlights, light background, professional and clear visual hierarchy |
+style: clean infographic poster, step-by-step process layout, supports embedded charts |
+content: title: "WorkBuddy + Excel 从一堆乱表到能交的报告", subtitle: "同一份表，四步走完，中间一列数字都不用你自己搬", key points: 把表先扔进去, 脏活让它先过一遍, 数字先算清再看图, 最后攒成能交的东西, brand: WorkBuddy |
+specs: vertical format 3:4 ratio 720x960px, high quality, print-ready
+```
+
+如果用户的输入包含特殊视觉要求（如特定图示、色彩偏好、特定版块设计），将其加入 `layout:` 层：
+
+```
+layout: two-column design, main visual of [特定视觉意象], [特殊版块描述], light background |
+...
 ```
 
 ## 注意事项
