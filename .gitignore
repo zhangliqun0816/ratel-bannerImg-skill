@@ -2,3 +2,7 @@
 PRD.md
 TUTORIAL.md
 docs/
+
+# Python generated files
+__pycache__/
+*.pyc
