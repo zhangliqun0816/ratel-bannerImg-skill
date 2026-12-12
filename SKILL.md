@@ -318,13 +318,13 @@ C. GPT Image 2.5 Sunburst（OpenAI 图像模型，质量优先、生成较慢）
 - endpoint: `https://api.ideogram.ai/v2/image/generate/ideogram-4-6`
 - 请求头: `Api-Key: [用户的 API Key]`
 - `magic_prompt` 固定为 `off`，避免平台重写已经确认的设计提示词
-- 竖版 3:4 使用 `resolution: "768x1024"`
-- 横版 16:9 使用 `resolution: "1536x864"`
+- 竖版 3:4 使用 `size: "768x1024"`
+- 横版 16:9 使用 `size: "1536x864"`
 
 ```json
 {
   "prompt": "[生成的提示词]",
-  "resolution": "[根据场景选择：768x1024 / 1536x864]",
+  "size": "[根据场景选择：768x1024 / 1536x864]",
   "quality": "medium",
   "magic_prompt": "off",
   "num_images": 1
