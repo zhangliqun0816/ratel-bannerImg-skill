@@ -176,12 +176,20 @@ C. 📄 文章配图（横向，16:9，建议 1280×720）
 
 ### 第四步：选择风格
 
+先根据海报类型给出合适的推荐，不要随机搭配风格：
+
+- 类型①产品功能介绍型：默认推荐 A「现代产品信息图」。除非用户明确要求，否则不要推荐或自动使用复古风、像素风、粘土风等会削弱产品信息可读性的风格
+- 类型②平面设计型：可根据活动主题推荐科技、赛博朋克、插画或复古编辑风
+- 类型③品牌设计型：根据品牌调性推荐插画、科技、极简等方向
+- 类型④电商头图型：默认推荐现代商业摄影或简洁产品视觉，不要使用复古风，除非产品本身就是复古定位
+- 用户已明确描述风格时，优先服从用户描述，不再擅自替换
+
 ```
 请选择海报风格：
 
 预置风格：
-A. 🗂️ 产品功能介绍型（信息图表风）
-   分步骤、双栏图文、色块编号、图表嵌入
+A. 🗂️ 现代产品信息图（产品类默认）
+   清晰的信息层级、模块化卡片、数据图表、现代商业配色
 
 B. ⚡ 科技风格
    深色背景、蓝紫光效、科技感线条、未来感排版
@@ -198,8 +206,8 @@ E. 🕹️ 像素风格
 F. 🌿 宫崎骏风格
    水彩插画、柔和自然光、童话场景、手绘质感
 
-G. 🎞️ 复古风格
-   胶片质感、做旧色调、拼贴效果、手写字体
+G. 🎞️ 复古编辑风（仅在明确选择时使用）
+   胶片质感、做旧色调、拼贴效果，适合文化活动或复古主题，不作为产品类默认风格
 
 或者直接描述你想要的风格：
 （例："极简黑白，大字排版" 或 "国风水墨，淡雅意境"）
@@ -207,8 +215,8 @@ G. 🎞️ 复古风格
 
 各预置风格对应的提示词描述：
 
-**A - 产品功能介绍型：**
-> clean infographic poster, step-by-step process layout, two-column design with text on left and screenshots/data on right, numbered steps with colored block highlights, supports embedded charts, professional and clear visual hierarchy, light background
+**A - 现代产品信息图：**
+> modern product infographic poster, clean modular grid, clear information hierarchy, structured content cards, precise data visualization, contemporary sans-serif typography, generous spacing, light neutral background, restrained professional color palette, polished SaaS product design, no vintage texture, no distressed paper, no retro typography
 
 **B - 科技风格：**
 > futuristic tech poster, dark background with blue-purple gradient glow, circuit board patterns, holographic UI elements, clean geometric lines, neon accent lighting, professional tech aesthetic
@@ -225,7 +233,7 @@ G. 🎞️ 复古风格
 **F - 宫崎骏风格：**
 > Studio Ghibli inspired illustration, soft watercolor painting style, warm natural lighting, lush detailed backgrounds, hand-drawn whimsical aesthetic, serene storybook atmosphere
 
-**G - 复古风格：**
+**G - 复古编辑风：**
 > vintage retro poster design, aged paper texture, torn paper collage effect, warm sepia and amber tones, retro typography with serif fonts, nostalgic hand-crafted aesthetic
 
 ---
@@ -234,51 +242,32 @@ G. 🎞️ 复古风格
 
 #### 5.1 生成提示词
 
-根据类型、内容、场景、风格，按以下结构生成提示词：
+将用户确认后的信息写成一段连贯、具体的自然语言提示词。不要再使用 `layout: ... | style: ... | content: ... | specs: ...` 这种标签拼接格式。
 
-```
-layout: [由类型决定的构图描述] |
-style: [风格描述] |
-content: [由类型决定的内容字段] |
-specs: [尺寸比例], [分辨率], high quality, print-ready
-```
+提示词必须依次覆盖以下信息，但最终输出为自然语言：
 
-**各类型的 layout 和 content 模板：**
+1. **成品定位**：先说明要生成什么，以及它服务于什么场景，例如现代产品功能信息图、活动主视觉或电商头图
+2. **版式与区域职责**：明确标题区、核心视觉区、内容卡片区、图表区、品牌区分别放什么；不能只写“左文右图”而不说明图里画什么
+3. **具体视觉主体**：从内容含义提炼可画出来的主体、隐喻或界面。例如“数据验算”可以转化为数据表格、放大镜、勾选标记和三种验算方式的图标卡片
+4. **风格与配色**：根据类型和主题给出具体配色与材质。产品类默认使用现代商业视觉、浅色中性背景、数据绿或品牌主色、表格线灰、少量橙红警示色；不得擅自加入做旧纸张、胶片、复古字体等元素
+5. **准确文字**：标题、副标题、要点和品牌名使用引号逐项列出，尽量保留用户确认后的原文，不擅自缩写、改写或删除
+6. **输出约束**：写明方向、比例、目标分辨率、清晰度，以及 `no vintage texture, no distressed paper, no decorative gibberish text` 等与当前设计目标有关的负面约束
 
-类型①（产品功能介绍型）：
-```
-layout: two-column design with text on left and data/screenshots on right, numbered steps with colored block highlights, light background, professional and clear visual hierarchy |
-style: [风格描述] |
-content: title: "[主标题]", subtitle: "[副标题]"（无则省略）, key points: [要点1], [要点2]..., brand: [品牌名]（无则省略）|
-specs: [尺寸], high quality, print-ready
-```
+各类型的侧重点：
 
-类型②（平面设计型）：
-```
-layout: bold graphic design composition, [特定意象描述], layered visual depth, strong typographic hierarchy |
-style: [风格描述] |
-content: main theme: "[主题]", headline: "[关键词/标语]", key visual: [核心意象], brand: [品牌名]（无则省略）|
-specs: [尺寸], high quality, print-ready
-```
+- 类型①：模块化产品信息图。每个要点都要有明确的卡片、编号、图标或界面示意；默认现代 SaaS/商业信息图审美
+- 类型②：先定义一个强主视觉，再围绕它安排标题、标语和品牌信息
+- 类型③：让品牌名、品牌调性和故事场景共同决定插画或视觉系统，不要只把 logo 贴在角落
+- 类型④：产品主体必须是画面第一视觉，场景和装饰只能用于衬托卖点，文案保持精简
+- 类型⑤：完整保留用户的视觉要求，并补足缺失的构图、配色和输出约束
 
-类型③（品牌设计型）：
-```
-layout: brand illustration poster, immersive scene composition, brand identity naturally integrated |
-style: [风格描述] |
-content: brand: "[品牌名]", mood: "[调性描述]", scene: "[场景描述]", color palette: [配色偏好]（无则省略）|
-specs: [尺寸], high quality, print-ready
-```
+生成前自检：
 
-类型④（电商头图型）：
-```
-layout: product-focused composition, subject centered with lifestyle scene as background, minimal text overlay |
-style: [风格描述] |
-content: product: "[产品名]", scene: "[使用场景]", target: "[目标用户]", key benefit: [卖点]（无则省略）, brand: [品牌名]（无则省略）|
-specs: [尺寸], high quality, e-commerce banner, print-ready
-```
-
-类型⑤（自定义）：
-直接将用户描述转化为结构化提示词。
+- 产品类是否保持现代、清楚、可信，而不是被套上复古或艺术风
+- 每个视觉区域是否都有具体内容，而不是抽象形容词
+- 是否完整保留了用户确认过的标题、副标题和要点
+- 风格、配色、主体和内容是否互相一致
+- 是否出现模型可能误当成正文的无意义装饰文字；如有，删除
 
 #### 5.2 展示提示词并询问是否直接生成
 
@@ -311,16 +300,60 @@ B. 否，我自己去图像生成平台使用这段提示词
 ```
 
 获取 Key 后，调用 Ideogram API 生成图片，参数如下：
-- endpoint: `https://api.ideogram.ai/v2/image/generate/ideogram-4-5`
+
+先让用户选择生成模型：
+
+```
+请选择图像生成模型：
+
+A. Ideogram 4.6（默认，Ideogram 最新一代模型）
+B. GPT Image 2.5 Flare（OpenAI 图像模型，速度优先）
+C. GPT Image 2.5 Sunburst（OpenAI 图像模型，质量优先、生成较慢）
+```
+
+这里的 GPT Image 是图像生成模型，不是用来聊天或整理内容的 ChatGPT 文本模型。无论选择哪一个，都继续使用 Ideogram API Key 和 Ideogram 账户余额。
+
+**A - Ideogram 4.6**
+
+- endpoint: `https://api.ideogram.ai/v2/image/generate/ideogram-4-6`
 - 请求头: `Api-Key: [用户的 API Key]`
-- 请求体:
+- `magic_prompt` 固定为 `off`，避免平台重写已经确认的设计提示词
+- 竖版 3:4 使用 `resolution: "768x1024"`
+- 横版 16:9 使用 `resolution: "1536x864"`
+
 ```json
 {
   "prompt": "[生成的提示词]",
-  "aspect_ratio": "[根据场景选择：ASPECT_3_4 / ASPECT_16_9]",
-  "magic_prompt": "AUTO"
+  "resolution": "[根据场景选择：768x1024 / 1536x864]",
+  "quality": "medium",
+  "magic_prompt": "off",
+  "num_images": 1
 }
 ```
+
+**B - GPT Image 2.5 Flare（通过 Ideogram）**
+
+- endpoint: `https://api.ideogram.ai/v2/image/generate/gpt-image-2-5-flare`
+- 请求头: `Api-Key: [用户的 API Key]`
+- 该模型会按原文接收提示词，不需要 `magic_prompt`
+- 竖版 3:4 使用 `resolution: "720x960"`
+- 横版 16:9 使用 `resolution: "1280x720"`
+
+```json
+{
+  "prompt": "[生成的提示词]",
+  "resolution": "[根据场景选择：720x960 / 1280x720]",
+  "quality": "high",
+  "num_images": 1
+}
+```
+
+**C - GPT Image 2.5 Sunburst（通过 Ideogram）**
+
+- endpoint: `https://api.ideogram.ai/v2/image/generate/gpt-image-2-5-sunburst`
+- 请求头和请求体与 Flare 相同
+- 默认使用 `quality: "high"`
+- 竖版 3:4 使用 `resolution: "720x960"`，横版 16:9 使用 `resolution: "1280x720"`
 
 生成完成后展示图片，并询问：
 ```
@@ -339,7 +372,10 @@ B. 否，我自己去图像生成平台使用这段提示词
 - 每次处理一张海报请求，流程走完后询问是否继续制作下一张
 - 如果用户的输入不够清晰，礼貌地追问关键信息
 - 提示词使用英文生成，中文内容（标题、要点等）直接保留在提示词里
+- 提示词以具体自然语言描述为主，不使用四层标签或竖线拼接
+- 用户确认过的文字内容必须尽量原样保留；如需压缩，必须先征得用户确认
 - 类型①重点在信息层次，类型②③重点在视觉意象，类型④重点在产品呈现，自述类型完全跟随用户
+- 类型①和类型④默认使用现代商业审美，复古编辑风只能在用户明确选择时使用
 - API Key 在对话内记住，不要在每个步骤都询问
 
 ## 参考资源
