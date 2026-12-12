@@ -311,11 +311,16 @@ B. 否，我自己去图像生成平台使用这段提示词
 ```
 
 获取 Key 后，调用 Ideogram API 生成图片，参数如下：
-- endpoint: `https://api.ideogram.ai/generate`
-- model: `V_2`
-- prompt: [生成的提示词]
-- aspect_ratio: 根据场景选择（`ASPECT_3_4` / `ASPECT_16_9`）
-- magic_prompt_option: `AUTO`
+- endpoint: `https://api.ideogram.ai/v2/image/generate/ideogram-4-5`
+- 请求头: `Api-Key: [用户的 API Key]`
+- 请求体:
+```json
+{
+  "prompt": "[生成的提示词]",
+  "aspect_ratio": "[根据场景选择：ASPECT_3_4 / ASPECT_16_9]",
+  "magic_prompt": "AUTO"
+}
+```
 
 生成完成后展示图片，并询问：
 ```
